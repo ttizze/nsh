@@ -22,6 +22,7 @@ pub mod image_source;
 #[doc(hidden)]
 pub mod network;
 pub mod notifications;
+pub mod picker;
 // How drawn text splits into screen reader elements on macOS and iOS, no API
 // of apps': hidden from the docs, so it stays out of what NSH keeps compatible.
 #[doc(hidden)]
