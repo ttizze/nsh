@@ -277,9 +277,9 @@ rquickjs = { package = "quickjs-jit", version = "=0.14.2", default-features = fa
 # vendored by quickjs-jit-stdlib, on NSH's exact QuickJS VM. Privileged I/O stays behind NSH grants.
 # `crypto` and `zlib` are `nsh-js`'s features of those names.
 quickjs-jit-stdlib = { version = "=0.14.2", default-features = false, features = ["buffer", "path"] }
-# 0.4.4: earlier 0.4 releases do not compile the custom backend (the web runtime's) beside the
-# `wasm_js` feature an app's crate may enable (#4711, rust-random/getrandom#876).
-getrandom-stdlib = { package = "getrandom", version = "0.4.4", default-features = false }
+# The browser build still locks 0.4.4 for custom + wasm_js (#4711).
+# Allow native-only consumers to retain libc 0.2.189 in their own lockfile.
+getrandom-stdlib = { package = "getrandom", version = "0.4.3", default-features = false }
 cap-std = "4.0.3"
 futures-util = { version = "0.3", features = ["sink"] }
 tokio-tungstenite = { version = "0.28", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
